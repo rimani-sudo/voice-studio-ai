@@ -1,0 +1,16 @@
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Environment & local secrets (never commit keys)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build artifacts (if added later)
+node_modules/
+dist/
+build/
