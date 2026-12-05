@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কণ্ঠস্বর Studio AI - প্রাকৃতিক ও নিখুঁত ভয়েস স্টুডিও</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        dark: {
+                            900: '#090d16',
+                            800: '#111827',
+                            700: '#1f2937',
+                            600: '#374151',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6;
+        }
+
+        .wave-bar {
+            animation: wave 1.2s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; }
+        .wave-bar:nth-child(7) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(8) { animation-delay: 0.1s; }
+
+        @keyframes wave {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+
+        .paused .wave-bar {
+            animation-play-state: paused;
+            height: 20% !important;
+            transition: height 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-100 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-gray-800 bg-dark-800/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-microphone-lines text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                        কণ্ঠস্বর <span class="text-brand-400">Studio AI</span>
+                    </h1>
+                    <p class="text-[11px] text-gray-400 -mt-1">Open-Source Voice & Script Studio</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20">
+                    <span class="w-2 h-2 rounded-full bg-brand-400 mr-2 animate-pulse"></span>
+                    ভয়েস ইঞ্জিন প্রস্তুত
+                </span>
+                <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-gray-300 transition" title="থিম পরিবর্তন">
+                    <i id="themeIcon" class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Toast Notification -->
+        <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+            <div class="bg-dark-700 border border-gray-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
+                <i class="fa-solid fa-circle-info text-brand-400 text-lg"></i>
+                <p id="toastMessage" class="text-sm font-medium">বার্তা</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Script Editor & Player (7 Cols) -->
+            <div class="lg:col-span-7 flex flex-col space-y-5">
+
+                <!-- Mode Switcher -->
+                <div class="bg-dark-800 p-1.5 rounded-2xl border border-gray-800 flex space-x-1">
+                    <button id="modeSingleBtn" onclick="switchMode('single')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md">
+                        <i class="fa-solid fa-user"></i>
+                        <span>একক কণ্ঠ (Single Voice)</span>
+                    </button>
+                    <button id="modeMultiBtn" onclick="switchMode('multi')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-users"></i>
+                        <span>কথোপকথন (Podcast / Dialogue)</span>
+                    </button>
+                </div>
+
+                <!-- Presets & Pause Toolbar -->
+                <div class="bg-dark-800 rounded-2xl p-4 border border-gray-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-400 mr-1.5"></i> নমুনা স্ক্রিপ্ট
+                        </span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="insertSample('bn_story')" class="text-xs bg-dark-700 hover:bg-dark-600 text-gray-200 px-2.5 py-1.5 rounded-lg border border-gray-700 transition">বাংলা গল্প</button>
+                            <button onclick="insertSample('bn_news')" class="text-xs bg-dark-700 hover:bg-dark-600 text-gray-200 px-2.5 py-1.5 rounded-lg border border-gray-700 transition">সংবাদ পাঠ</button>
+                            <button onclick="insertSample('en_pro')" class="text-xs bg-dark-700 hover:bg-dark-600 text-gray-200 px-2.5 py-1.5 rounded-lg border border-gray-700 transition">English Pro</button>
+                            <button onclick="insertSample('dialogue')" class="text-xs bg-dark-700 hover:bg-dark-600 text-brand-300 px-2.5 py-1.5 rounded-lg border border-brand-500/30 transition">২ জনের আড্ডা</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-700/60">
+                        <span class="text-xs text-gray-400">বিরতি যোগ করুন:</span>
+                        <button onclick="addPause('... ')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition">
+                            <i class="fa-solid fa-pause text-[10px] mr-1 text-brand-400"></i> ছোট বিরতি
+                        </button>
+                        <button onclick="addPause('\n\n')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition">
+                            <i class="fa-solid fa-wind text-[10px] mr-1 text-brand-400"></i> প্যারা বিরতি
+                        </button>
+                        <button onclick="formatScriptPunctuation()" class="ml-auto text-xs bg-brand-600 hover:bg-brand-500 text-white px-3 py-1.5 rounded-lg shadow transition flex items-center space-x-1.5 font-medium">
+                            <i class="fa-solid fa-sparkles"></i>
+                            <span>বিরামচিহ্ন গুছিয়ে নিন</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Textarea -->
+                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl flex-grow flex flex-col">
+                    <div class="flex justify-between items-center mb-2">
+                        <label for="scriptInput" class="text-sm font-medium text-gray-300">আপনার স্ক্রিপ্ট লিখুন বা পেস্ট করুন:</label>
+                        <button onclick="clearText()" class="text-xs text-gray-400 hover:text-red-400 transition flex items-center">
+                            <i class="fa-solid fa-trash-can mr-1"></i> মুছুন
+                        </button>
+                    </div>
+
+                    <textarea id="scriptInput" rows="9" oninput="updateCounts()" class="w-full bg-dark-900/70 text-gray-100 rounded-xl p-4 border border-gray-700/80 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none resize-none text-base leading-relaxed transition" placeholder="এখানে বাংলা বা ইংরেজিতে লিখুন...">নমস্কার! কেমন আছেন সবাই? আজকের দিনে কণ্ঠস্বর Studio AI দিয়ে সহজেই নিজের লেখাকে স্পষ্ট ভয়েসে শুনে নেওয়া যায়।</textarea>
+
+                    <div id="multiSpeakerHint" class="hidden mt-2 p-2.5 rounded-xl bg-brand-900/20 border border-brand-500/30 text-xs text-brand-200 flex items-start space-x-2">
+                        <i class="fa-solid fa-circle-info mt-0.5 text-brand-400"></i>
+                        <span>
+                            <strong>কথোপকথন মোড:</strong> প্রতিটি লাইনের শুরুতে বক্তার নাম লিখুন। যেমন:<br>
+                            <code>রাহুল: হ্যালো তানিয়া, কেমন আছো?</code><br>
+                            <code>তানিয়া: আমি ভালো আছি রাহুল, তুমি কেমন আছো?</code>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-800 text-xs text-gray-400">
+                        <div class="flex items-center space-x-4">
+                            <span>অক্ষর: <strong id="charCount" class="text-gray-200">0</strong></span>
+                            <span>শব্দ: <strong id="wordCount" class="text-gray-200">0</strong></span>
+                        </div>
+                        <span class="text-brand-400/90"><i class="fa-solid fa-shield-halved mr-1"></i>কোনো API Key প্রয়োজন নেই</span>
+                    </div>
+                </div>
+
+                <!-- Player Card -->
+                <div class="bg-gradient-to-br from-dark-800 to-dark-900 rounded-2xl p-5 border border-gray-700/80 shadow-2xl">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center space-x-4 w-full">
+                            <button id="playPauseBtn" onclick="toggleSpeech()" class="w-14 h-14 rounded-full bg-brand-600 hover:bg-brand-500 text-white flex items-center justify-center text-xl shadow-lg shadow-brand-500/30 transition transform active:scale-95 flex-shrink-0">
+                                <i id="playIcon" class="fa-solid fa-play ml-1"></i>
+                            </button>
+
+                            <div class="flex-grow">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span id="audioStatusText" class="text-sm font-semibold text-gray-200">ভয়েস প্লে করতে প্রস্তুত</span>
+                                    <button onclick="stopSpeech()" class="text-xs text-gray-400 hover:text-white transition">
+                                        <i class="fa-solid fa-stop mr-1"></i> থামান
+                                    </button>
+                                </div>
+
+                                <div id="waveContainer" class="h-8 flex items-center space-x-1 paused">
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
+                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Voice Controls (5 Cols) -->
+            <div class="lg:col-span-5 flex flex-col space-y-5">
+                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-gray-700/80 pb-3">
+                        <h2 class="text-base font-bold text-white flex items-center">
+                            <i class="fa-solid fa-sliders text-brand-400 mr-2"></i> ভয়েস কন্ট্রোল
+                        </h2>
+                        <span class="text-xs bg-dark-700 text-gray-300 px-2.5 py-1 rounded-lg">Browser TTS</span>
+                    </div>
+
+                    <!-- Language Selection -->
+                    <div>
+                        <label for="languageSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">ভাষা নির্বাচন করুন</label>
+                        <select id="languageSelect" onchange="populateVoiceSelects()" class="w-full bg-dark-900 text-gray-100 rounded-xl p-3 border border-gray-700 focus:border-brand-500 outline-none text-sm">
+                            <option value="bn-IN">বাংলা (ভারত / কলকাতা - bn-IN)</option>
+                            <option value="bn-BD">বাংলা (বাংলাদেশ - bn-BD)</option>
+                            <option value="en-US">English (US)</option>
+                            <option value="en-GB">English (UK)</option>
+                            <option value="en-IN">English (India)</option>
+                            <option value="hi-IN">हिन्दी (Hindi)</option>
+                        </select>
+                    </div>
+
+                    <!-- Single Voice Selection -->
+                    <div id="singleVoiceSection">
+                        <label for="singleVoiceSelect" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">উপলব্ধ কণ্ঠ (System Voices)</label>
+                        <select id="singleVoiceSelect" class="w-full bg-dark-900 text-gray-100 rounded-xl p-3 border border-gray-700 focus:border-brand-500 outline-none text-sm"></select>
+                    </div>
+
+                    <!-- Multi-Speaker Setup -->
+                    <div id="multiVoiceSection" class="hidden space-y-3 bg-dark-900/60 p-3.5 rounded-xl border border-gray-700/70">
+                        <p class="text-xs font-semibold text-brand-400">দুইজন বক্তার কণ্ঠ নির্ধারণ করুন:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs text-gray-400 block mb-1">বক্তা ১ এর নাম</label>
+                                <input type="text" id="speaker1Name" value="রাহুল" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-400 block mb-1">বক্তা ১ এর কণ্ঠ</label>
+                                <select id="speaker1Voice" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700"></select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-400 block mb-1">বক্তা ২ এর নাম</label>
+                                <input type="text" id="speaker2Name" value="তানিয়া" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-400 block mb-1">বক্তা ২ এর কণ্ঠ</label>
+                                <select id="speaker2Voice" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Speed & Pitch -->
+                    <div class="space-y-3 pt-2 border-t border-gray-700/80">
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-400 mb-1">
+                                <span>কথা বলার গতি (Speed)</span>
+                                <span id="rateValue" class="text-brand-400 font-semibold">1.0x</span>
+                            </div>
+                            <input id="rateRange" type="range" min="0.6" max="1.5" step="0.1" value="1.0" oninput="document.getElementById('rateValue').textContent = this.value + 'x'" class="w-full accent-teal-500">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-400 mb-1">
+                                <span>কণ্ঠের সুর / পিচ (Pitch)</span>
+                                <span id="pitchValue" class="text-brand-400 font-semibold">1.0</span>
+                            </div>
+                            <input id="pitchRange" type="range" min="0.7" max="1.3" step="0.1" value="1.0" oninput="document.getElementById('pitchValue').textContent = this.value" class="w-full accent-teal-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        let currentMode = 'single';
+        let availableVoices = [];
+        let isSpeaking = false;
+
+        const samples = {
+            bn_story: "সকালের মিষ্টি রোদে জানালার পর্দা সরাতেই দেখা গেল, বাইরে হালকা কুয়াশা কেটে যাচ্ছে। চায়ের কাপে চুমুক দিতে দিতে মনে হলো, আজকের দিনটা সত্যিই খুব সুন্দর কাটবে।",
+            bn_news: "প্রিয় দর্শক, আজকের প্রধান সংবাদে স্বাগতম। দেশ ও বিদেশের সর্বশেষ তথ্য এবং প্রযুক্তি জগতের নতুন আপডেট নিয়ে আমরা থাকছি আপনাদের সাথে।",
+            en_pro: "Welcome to Kanthaswar Studio AI. Write any script naturally, add pauses where needed, and listen smoothly right inside your browser.",
+            dialogue: "রাহুল: হ্যালো তানিয়া, আজকের প্রজেক্টটা কতদূর এগোল?\nতানিয়া: প্রায় শেষের দিকে রাহুল! শুধু ভয়েস ও লেআউটটা আরেকবার চেক করে নিচ্ছি।"
+        };
+
+        function showToast(msg) {
+            const box = document
