@@ -1,4 +1,4 @@
-# কণ্ঠস্বর Studio AI (Voice Studio AI)
+# কণ্ঠস্বর Studio AI (Voice Studio AI) https://rimani-sudo.github.io/voice-studio-ai/
 
 **কণ্ঠস্বর Studio AI** হলো একটি ওপেন সোর্স ওয়েব-ভিত্তিক ভয়েস ও স্ক্রিপ্ট স্টুডিও, যা দিয়ে সরাসরি ব্রাউজার থেকেই বাংলা, ইংরেজি ও অন্যান্য ভাষার লেখা ভয়েসে শোনা যায়—কোনো ব্যক্তিগত API Key বা ব্যাকএন্ড সার্ভার ছাড়াই।
 
