@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>কণ্ঠস্বর AI - প্রাকৃতিক ও নিখুঁত ভয়েস স্টুডিও</title>
+    <title>কণ্ঠস্বর Studio AI - প্রাকৃতিক ও নিখুঁত ভয়েস স্টুডিও</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,23 +36,20 @@
         }
     </script>
     <style>
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #111827; 
+            background: #111827;
         }
         ::-webkit-scrollbar-thumb {
-            background: #374151; 
+            background: #374151;
             border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #14b8a6; 
+            background: #14b8a6;
         }
-
-        /* Soundwave Animation */
         .wave-bar {
             animation: wave 1.2s ease-in-out infinite;
         }
@@ -68,7 +65,6 @@
             0%, 100% { height: 20%; }
             50% { height: 100%; }
         }
-
         .paused .wave-bar {
             animation-play-state: paused;
             height: 20% !important;
@@ -78,49 +74,30 @@
 </head>
 <body class="bg-dark-900 text-gray-100 font-sans min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
-    <!-- Top Navigation Bar -->
     <header class="border-b border-gray-800 bg-dark-800/80 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
-                    <i class="fa-solid fa-waveform-lines text-white text-xl"></i>
                     <i class="fa-solid fa-microphone-lines text-white text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">কণ্ঠস্বর <span class="text-brand-400">Studio AI</span></h1>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                        কণ্ঠস্বর <span class="text-brand-400">Studio AI</span>
+                    </h1>
                     <p class="text-[11px] text-gray-400 -mt-1">Ultra-Realistic Human Voice Engine</p>
                 </div>
             </div>
 
-            <div class="flex items-center space-x-3">
-                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20">
-                    <span class="w-2 h-2 rounded-full bg-brand-400 mr-2 animate-pulse"></span>
-                    নিউরাল ভয়েস ইঞ্জিন সক্রিয়
-                </span>
-                <button id="themeToggle" class="p-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-gray-300 transition" title="থিম পরিবর্তন">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
+            <button id="themeToggle" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-gray-300 transition" title="থিম পরিবর্তন">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+            </button>
         </div>
     </header>
 
-    <!-- Main Workspace -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        <!-- Notification Toast -->
-        <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
-            <div class="bg-dark-700 border border-gray-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
-                <i id="toastIcon" class="fa-solid fa-circle-info text-brand-400 text-lg"></i>
-                <p id="toastMessage" class="text-sm font-medium">বার্তা</p>
-            </div>
-        </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
-            <!-- Left Column: Text Editor & Controls (7 Cols) -->
+
             <div class="lg:col-span-7 flex flex-col space-y-5">
-                
-                <!-- Mode Switcher (Single Voice vs Multi-Speaker Conversation) -->
                 <div class="bg-dark-800 p-1.5 rounded-2xl border border-gray-800 flex space-x-1">
                     <button id="modeSingleBtn" onclick="switchMode('single')" class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md">
                         <i class="fa-solid fa-user"></i>
@@ -132,9 +109,8 @@
                     </button>
                 </div>
 
-                <!-- AI Script Enhancer & Quick Presets -->
-                <div class="bg-dark-800 rounded-2xl p-4 border border-gray-800">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="bg-dark-800 rounded-2xl p-4 border border-gray-800 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 flex items-center">
                             <i class="fa-solid fa-wand-magic-sparkles text-brand-400 mr-1.5"></i> স্মার্ট স্ক্রিপ্ট ও প্রিসেট
                         </span>
@@ -146,381 +122,144 @@
                         </div>
                     </div>
 
-                    <!-- Pause / Breathing Injection Toolbar -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-700/60">
                         <span class="text-xs text-gray-400">প্রাকৃতিক বিরতি যোগ করুন:</span>
-                        <button onclick="addPause('... ')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition" title="হালকা বিরতি">
+                        <button onclick="addPause('... ')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition">
                             <i class="fa-solid fa-pause text-[10px] mr-1 text-brand-400"></i> ০.৫ সেকেন্ড বিরতি
                         </button>
-                        <button onclick="addPause('\n\n')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition" title="লম্বা বিরতি ও শ্বাস">
+                        <button onclick="addPause('\n\n')" class="text-xs bg-dark-900 hover:bg-gray-800 text-gray-300 px-2.5 py-1 rounded-lg border border-gray-700 transition">
                             <i class="fa-solid fa-wind text-[10px] mr-1 text-brand-400"></i> গভীর শ্বাস ও বিরতি
                         </button>
-                        <button id="aiPolishBtn" onclick="polishTextWithAI()" class="ml-auto text-xs bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white px-3 py-1.5 rounded-lg shadow transition flex items-center space-x-1.5 font-medium">
+                        <button onclick="polishText()" class="ml-auto text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg shadow transition flex items-center space-x-1.5 font-medium">
                             <i class="fa-solid fa-sparkles"></i>
-                            <span>AI দিয়ে নিখুঁত করুন</span>
+                            <span>বিরামচিহ্ন গুছিয়ে নিন</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Main Textarea Box -->
-                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl flex-grow flex flex-col relative">
+                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl flex-grow flex flex-col">
                     <div class="flex justify-between items-center mb-2">
                         <label for="scriptInput" class="text-sm font-medium text-gray-300">আপনার লেখা এখানে লিখুন বা পেস্ট করুন:</label>
                         <button onclick="clearText()" class="text-xs text-gray-400 hover:text-red-400 transition flex items-center">
                             <i class="fa-solid fa-trash-can mr-1"></i> মুছুন
                         </button>
                     </div>
-                    
-                    <textarea id="scriptInput" rows="9" class="w-full bg-dark-900/70 text-gray-100 rounded-xl p-4 border border-gray-700/80 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none resize-none text-base leading-relaxed transition" placeholder="এখানে বাংলা, ইংরেজি, হিন্দি, আরবি বা যেকোনো ভাষায় লিখুন... এমনভাবে লিখুন যেন একজন মানুষ কথা বলছে।">আসসালামু আলাইকুম! কেমন আছেন সবাই? আজকের এই সুন্দর বিকেলে আপনাদের সবাইকে স্বাগতম জানাচ্ছি। প্রযুক্তি এখন এতটাই উন্নত হয়েছে যে, কৃত্রিম বুদ্ধিমত্তাও একদম মানুষের মতো আবেগ দিয়ে কথা বলতে পারে!</textarea>
 
-                    <!-- Helper hint for multi-speaker -->
-                    <div id="multiSpeakerHint" class="hidden mt-2 p-2.5 rounded-xl bg-brand-900/20 border border-brand-500/30 text-xs text-brand-200 flex items-start space-x-2">
-                        <i class="fa-solid fa-circle-info mt-0.5 text-brand-400"></i>
-                        <span><strong>কথোপকথন মোড টিপস:</strong> প্রতিটি লাইনের শুরুতে বক্তার নাম লিখুন। যেমন:<br><code>রাহুল: হ্যালো তানিয়া, কেমন আছো?</code><br><code>তানিয়া: আমি ভালো আছি রাহুল, তুমি কেমন আছো?</code></span>
-                    </div>
+                    <textarea id="scriptInput" rows="8" oninput="updateCounts()" class="w-full bg-dark-900/70 text-gray-100 rounded-xl p-4 border border-gray-700/80 focus:border-brand-500 outline-none resize-none text-base leading-relaxed transition">আসসালামু আলাইকুম! কেমন আছেন সবাই? আজকের এই সুন্দর বিকেলে আপনাদের সবাইকে স্বাগতম জানাচ্ছি। প্রযুক্তি এখন এতটাই উন্নত হয়েছে যে, কৃত্রিম বুদ্ধিমত্তাও একদম মানুষের মতো আবেগ দিয়ে কথা বলতে পারে!</textarea>
 
                     <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-800 text-xs text-gray-400">
                         <div class="flex items-center space-x-4">
                             <span>অক্ষর: <strong id="charCount" class="text-gray-200">0</strong></span>
                             <span>শব্দ: <strong id="wordCount" class="text-gray-200">0</strong></span>
                         </div>
-                        <span class="text-brand-400/90"><i class="fa-solid fa-check-double mr-1"></i>স্বয়ংক্রিয় বিরামচিহ্ন ও উচ্চারণ অপ্টিমাইজড</span>
+                        <span id="statusBadge" class="text-brand-400">প্রস্তুত</span>
                     </div>
                 </div>
 
-                <!-- Audio Player & Visualizer Card -->
-                <div id="playerCard" class="bg-gradient-to-br from-dark-800 to-dark-900 rounded-2xl p-5 border border-gray-700/80 shadow-2xl">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                        
-                        <!-- Play/Pause & Visualizer -->
-                        <div class="flex items-center space-x-4 w-full sm:w-auto">
-                            <button id="playPauseBtn" onclick="togglePlay()" disabled class="w-14 h-14 rounded-full bg-brand-600 hover:bg-brand-500 disabled:bg-gray-700 disabled:text-gray-500 text-white flex items-center justify-center text-xl shadow-lg shadow-brand-500/30 transition transform active:scale-95 flex-shrink-0">
-                                <i id="playIcon" class="fa-solid fa-play ml-1"></i>
-                            </button>
-                            
-                            <div class="flex-grow">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span id="audioStatusText" class="text-sm font-semibold text-gray-200">ভয়েস জেনারেট করতে প্রস্তুত</span>
-                                    <span id="audioDuration" class="text-xs font-mono text-gray-400">00:00</span>
-                                </div>
-                                
-                                <!-- Animated Soundwave Bars -->
-                                <div id="waveContainer" class="h-8 flex items-center space-x-1 paused">
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
-                                    <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Download Action -->
-                        <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
-                            <a id="downloadBtn" href="#" download="Konthoshor_AI_Voice.wav" class="hidden w-full sm:w-auto px-4 py-2.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-brand-400 border border-brand-500/30 text-sm font-semibold transition flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-download"></i>
-                                <span>ডাউনলোড (WAV)</span>
-                            </a>
-                        </div>
+                <div class="bg-dark-800 rounded-2xl p-4 border border-gray-800 flex items-center justify-between">
+                    <div id="waveContainer" class="h-8 flex items-center space-x-1 paused">
+                        <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-brand-500 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-emerald-400 rounded-full"></div>
+                        <div class="wave-bar w-1.5 bg-brand-400 rounded-full"></div>
                     </div>
-                    <audio id="audioElement" class="hidden"></audio>
+                    <button onclick="stopVoice()" class="px-3.5 py-2 rounded-xl bg-dark-700 hover:bg-dark-600 text-xs font-semibold text-gray-200 transition">
+                        <i class="fa-solid fa-stop mr-1 text-red-400"></i> থামান
+                    </button>
                 </div>
-
             </div>
 
-            <!-- Right Column: Voice & Emotion Studio Settings (5 Cols) -->
             <div class="lg:col-span-5 flex flex-col space-y-5">
-                
-                <!-- Voice Settings Panel -->
-                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl space-y-5">
-                    <div class="flex items-center justify-between border-b border-gray-700/80 pb-3">
-                        <h2 class="text-base font-bold text-white flex items-center">
-                            <i class="fa-solid fa-sliders text-brand-400 mr-2"></i> ভয়েস ও আবেগ কন্ট্রোল
-                        </h2>
-                        <span class="text-xs bg-dark-700 text-gray-300 px-2.5 py-1 rounded-lg">HD Studio Quality</span>
-                    </div>
-
-                    <!-- Language & Accent Selection -->
+                <div class="bg-dark-800 rounded-2xl p-5 border border-gray-800 shadow-xl space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">ভাষা ও আঞ্চলিক টান (Language & Accent)</label>
-                        <select id="languageSelect" class="w-full bg-dark-900 text-gray-100 rounded-xl p-3 border border-gray-700 focus:border-brand-500 outline-none text-sm">
-                            <option value="বাংলা (বাংলাদেশী প্রমিত উচ্চারণ - একদম প্রাকৃতিক)">🇧🇩 বাংলা (বাংলাদেশী প্রমিত উচ্চারণ)</option>
-                            <option value="বাংলা (কলকাতা / পশ্চিমবঙ্গের মিষ্টি ও প্রাকৃতিক উচ্চারণ)">🇮🇳 বাংলা (পশ্চিমবঙ্গ / কলকাতা উচ্চারণ)</option>
-                            <option value="আঞ্চলিক মিশ্রিত স্বাভাবিক বাংলা কথ্য ভাষা">🇧🇩 বাংলা (স্বাভাবিক কথ্য ভাষা / আড্ডা)</option>
-                            <option value="English (Natural American Conversational)">🇺🇸 English (US - Natural)</option>
-                            <option value="English (British RP - Crisp & Warm)">🇬🇧 English (UK - British)</option>
-                            <option value="English (Indian Accent - Natural)">🇮🇳 English (Indian Accent)</option>
-                            <option value="हिन्दी (स्वाभाविक और भावनात्मक हिंदी)">🇮🇳 हिन्दी (Hindi - Natural)</option>
-                            <option value="العربية (فصحى طبيعية ودافئة)">🇸🇦 العربية (Arabic - Natural)</option>
-                            <option value="Español (Natural y expresivo)">🇪🇸 Español (Spanish)</option>
-                            <option value="Français (Naturel et chaleureux)">🇫🇷 Français (French)</option>
-                            <option value="日本語 (自然で感情豊かな日本語)">🇯🇵 日本語 (Japanese)</option>
-                            <option value="한국어 (자연스럽고 감정적인 한국어)">🇰🇷 한국어 (Korean)</option>
-                        </select>
-                    </div>
-
-                    <!-- Single Voice Actor Selection -->
-                    <div id="singleVoiceSection">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">কণ্ঠশিল্পী নির্বাচন করুন (Voice Artist)</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1" id="voiceGrid">
-                            <!-- Populated by JS -->
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">কণ্ঠশিল্পী নির্বাচন করুন</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="voiceGrid">
+                            <button type="button" onclick="selectVoiceCard(this, 'Aoede', 1.05)" class="voice-card text-left p-3 rounded-xl border border-brand-500 bg-brand-500/10 transition">
+                                <div class="font-semibold text-sm text-white">নুসরাত (Aoede)</div>
+                                <div class="text-xs text-gray-400">মিষ্টি ও স্বাভাবিক</div>
+                            </button>
+                            <button type="button" onclick="selectVoiceCard(this, 'Puck', 1.0)" class="voice-card text-left p-3 rounded-xl border border-gray-700 bg-dark-900 hover:border-gray-600 transition">
+                                <div class="font-semibold text-sm text-white">আরিফ (Puck)</div>
+                                <div class="text-xs text-gray-400">প্রাণবন্ত ও বন্ধুসুলভ</div>
+                            </button>
+                            <button type="button" onclick="selectVoiceCard(this, 'Kore', 1.1)" class="voice-card text-left p-3 rounded-xl border border-gray-700 bg-dark-900 hover:border-gray-600 transition">
+                                <div class="font-semibold text-sm text-white">ফারহানা (Kore)</div>
+                                <div class="text-xs text-gray-400">স্পষ্ট ও পেশাদার</div>
+                            </button>
+                            <button type="button" onclick="selectVoiceCard(this, 'Charon', 0.88)" class="voice-card text-left p-3 rounded-xl border border-gray-700 bg-dark-900 hover:border-gray-600 transition">
+                                <div class="font-semibold text-sm text-white">তানভীর (Charon)</div>
+                                <div class="text-xs text-gray-400">গম্ভীর ও ভরাট কণ্ঠ</div>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Multi-Speaker Setup (Hidden by default) -->
-                    <div id="multiVoiceSection" class="hidden space-y-3 bg-dark-900/60 p-3.5 rounded-xl border border-gray-700/70">
-                        <p class="text-xs font-semibold text-brand-400">দুইজন বক্তার কণ্ঠ নির্ধারণ করুন:</p>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="text-xs text-gray-400 block mb-1">বক্তা ১ এর নাম</label>
-                                <input type="text" id="speaker1Name" value="রাহুল" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
-                            </div>
-                            <div>
-                                <label class="text-xs text-gray-400 block mb-1">বক্তা ১ এর কণ্ঠ</label>
-                                <select id="speaker1Voice" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
-                                    <option value="Puck">আরিফ (পুরুষ - প্রাণবন্ত)</option>
-                                    <option value="Charon">তানভীর (পুরুষ - গম্ভীর)</option>
-                                    <option value="Fenrir">সাজিদ (পুরুষ - উচ্ছ্বসিত)</option>
-                                    <option value="Orus">রাশেদ (পুরুষ - দৃঢ়)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="text-xs text-gray-400 block mb-1">বক্তা ২ এর নাম</label>
-                                <input type="text" id="speaker2Name" value="তানিয়া" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
-                            </div>
-                            <div>
-                                <label class="text-xs text-gray-400 block mb-1">বক্তা ২ এর কণ্ঠ</label>
-                                <select id="speaker2Voice" class="w-full bg-dark-800 text-white text-sm rounded-lg p-2 border border-gray-700">
-                                    <option value="Aoede">নুসরাত (নারী - মিষ্টি ও স্বাভাবিক)</option>
-                                    <option value="Kore">ফারহানা (নারী - স্পষ্ট ও পেশাদার)</option>
-                                    <option value="Leda">তাসনিম (নারী - তরুণী)</option>
-                                    <option value="Zephyr">সুমাইয়া (নারী - উজ্জ্বল)</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Emotion & Speaking Style -->
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">কথার ধরন ও আবেগ (Emotion & Tone)</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="emotionGrid">
-                            <button type="button" onclick="selectEmotion(this, 'একদম স্বাভাবিক, আন্তরিক এবং মানুষের মতো প্রাকৃতিক স্বরে')" class="emotion-btn active-emotion bg-brand-600/20 border-brand-500 text-brand-300 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>😊</span><span>স্বাভাবিক</span>
-                            </button>
-                            <button type="button" onclick="selectEmotion(this, 'অত্যন্ত আনন্দিত, হাসিখুশি এবং উচ্ছ্বসিত কণ্ঠে')" class="emotion-btn bg-dark-900 border-gray-700 text-gray-300 hover:border-gray-500 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>😄</span><span>আনন্দিত</span>
-                            </button>
-                            <button type="button" onclick="selectEmotion(this, 'গল্প বলার মতো আবেগঘন, মায়াবী এবং নাটকীয় ভঙ্গিতে')" class="emotion-btn bg-dark-900 border-gray-700 text-gray-300 hover:border-gray-500 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>📖</span><span>গল্পকথক</span>
-                            </button>
-                            <button type="button" onclick="selectEmotion(this, 'পেশাদার সংবাদ পাঠক বা উপস্থাপকের মতো স্পষ্ট ও গম্ভীর স্বরে')" class="emotion-btn bg-dark-900 border-gray-700 text-gray-300 hover:border-gray-500 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>🎙️</span><span>সংবাদ / প্রো</span>
-                            </button>
-                            <button type="button" onclick="selectEmotion(this, 'দুঃখিত, ব্যথিত এবং ধীরস্থির আবেগী কণ্ঠে')" class="emotion-btn bg-dark-900 border-gray-700 text-gray-300 hover:border-gray-500 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>😔</span><span>আবেগী / দুঃখ</span>
-                            </button>
-                            <button type="button" onclick="selectEmotion(this, 'ফিসফিস করে, খুব কাছ থেকে এবং রহস্যময় বা কোমল স্বরে')" class="emotion-btn bg-dark-900 border-gray-700 text-gray-300 hover:border-gray-500 border rounded-xl p-2 text-xs font-medium flex items-center justify-center space-x-1.5 transition">
-                                <span>🤫</span><span>ফিসফিস / কোমল</span>
-                            </button>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">কথার ধরন ও আবেগ</label>
+                        <div class="grid grid-cols-2 gap-2" id="emotionGrid">
+                            <button type="button" onclick="selectEmotion(this, 1.0, 1.0)" class="emotion-btn py-2 px-3 rounded-xl border border-brand-500 bg-brand-500/10 text-xs font-semibold text-white">স্বাভাবিক</button>
+                            <button type="button" onclick="selectEmotion(this, 1.08, 1.12)" class="emotion-btn py-2 px-3 rounded-xl border border-gray-700 bg-dark-900 text-xs font-semibold text-gray-300">আনন্দিত</button>
+                            <button type="button" onclick="selectEmotion(this, 0.94, 1.02)" class="emotion-btn py-2 px-3 rounded-xl border border-gray-700 bg-dark-900 text-xs font-semibold text-gray-300">গল্পকথক</button>
+                            <button type="button" onclick="selectEmotion(this, 1.03, 0.98)" class="emotion-btn py-2 px-3 rounded-xl border border-gray-700 bg-dark-900 text-xs font-semibold text-gray-300">সংবাদ / প্রো</button>
                         </div>
                     </div>
 
-                    <!-- Pace & Realism Custom Direction -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div>
-                            <label class="block text-xs text-gray-400 mb-1">কথার গতি (Speaking Pace)</label>
+                            <label for="paceSelect" class="block text-xs text-gray-400 mb-1">কথার গতি (Speaking Pace)</label>
                             <select id="paceSelect" class="w-full bg-dark-900 text-gray-200 rounded-xl p-2.5 border border-gray-700 text-xs outline-none">
-                                <option value="স্বাভাবিক গতিতে">স্বাভাবিক গতি (Normal)</option>
-                                <option value="একটু ধীরে, প্রতিটি শব্দ স্পষ্ট করে">ধীর ও শান্ত (Slow & Calm)</option>
-                                <option value="একটু দ্রুত ও প্রাণবন্ত গতিতে">দ্রুত ও প্রাণবন্ত (Fast & Energetic)</option>
+                                <option value="1.0">স্বাভাবিক গতি (Normal)</option>
+                                <option value="0.82">ধীর ও শান্ত (Slow & Calm)</option>
+                                <option value="1.18">দ্রুত ও প্রাণবন্ত (Fast & Energetic)</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs text-gray-400 mb-1">হিউম্যান রিয়েলিজম ফিল্টার</label>
+                            <label for="realismSelect" class="block text-xs text-gray-400 mb-1">হিউম্যান রিয়েলিজম ফিল্টার</label>
                             <select id="realismSelect" class="w-full bg-dark-900 text-gray-200 rounded-xl p-2.5 border border-gray-700 text-xs outline-none">
-                                <option value="মাঝে মাঝে স্বাভাবিক শ্বাস নেওয়ার বিরতি ও মানুষের মতো ওঠানামা রেখে">সর্বোচ্চ প্রাকৃতিক (Natural Breathing)</option>
-                                <option value="একদম স্টুডিও মাইক্রোফোনের মতো পরিষ্কার ও নিখুঁত উচ্চারণে">স্টুডিও ক্লিয়ার (Podcast Mic)</option>
-                                <option value="বন্ধুর সাথে আড্ডা দেওয়ার মতো ক্যাজুয়াল ভঙ্গিতে">ক্যাজুয়াল আড্ডা (Casual Chat)</option>
+                                <option value="breathing">সর্বোচ্চ প্রাকৃতিক (Natural Breathing)</option>
+                                <option value="studio">স্টুডিও মাইক্রোফোন (Studio Crisp)</option>
+                                <option value="casual">ক্যাজুয়াল আড্ডা (Casual Chat)</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Generate Button -->
-                    <button id="generateBtn" onclick="generateHumanVoice()" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white font-bold text-base shadow-xl shadow-brand-500/25 transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+                    <button id="generateBtn" onclick="generateHumanVoice()" class="w-full py-4 px-5 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-white font-bold text-sm shadow-lg shadow-brand-500/20 transition flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-wand-sparkles"></i>
                         <span id="generateBtnText">মানুষের মতো ভয়েস তৈরি করুন</span>
                     </button>
                 </div>
 
-                <!-- Recent History Box -->
                 <div class="bg-dark-800 rounded-2xl p-4 border border-gray-800">
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3 flex items-center justify-between">
-                        <span><i class="fa-solid fa-clock-rotate-left mr-1.5 text-brand-400"></i> সাম্প্রতিক তৈরি ভয়েস</span>
+                        <span><i class="fa-solid fa-clock-rotate-left mr-1.5 text-brand-400"></i>সাম্প্রতিক হিস্ট্রি</span>
                         <span id="historyCount" class="text-gray-500">০ টি</span>
                     </h3>
                     <div id="historyList" class="space-y-2 max-h-40 overflow-y-auto pr-1">
-                        <p class="text-xs text-gray-500 text-center py-3">এখনো কোনো ভয়েস তৈরি করা হয়নি।</p>
+                        <p class="text-xs text-gray-500 text-center py-3">এখনো কোনো ভয়েস তৈরি করা হয়নি</p>
                     </div>
                 </div>
-
             </div>
+
         </div>
     </main>
 
     <script>
-        // --- Configuration & State ---
-        const apiKey = ""; // Runtime environment automatically injects API key
-        let currentMode = 'single'; // 'single' or 'multi'
+        let currentMode = 'single';
         let selectedVoice = 'Aoede';
-        let selectedEmotionPrompt = 'একদম স্বাভাবিক, আন্তরিক এবং মানুষের মতো প্রাকৃতিক স্বরে';
-        let currentAudioUrl = null;
-        let isPlaying = false;
+        let voiceBasePitch = 1.05;
+        let emotionRateMod = 1.0;
+        let emotionPitchMod = 1.0;
         let historyItems = [];
 
-        // Curated Voice Artists with Bengali & Global Persona descriptions
-        const voiceArtists = [
-            { id: 'Aoede', name: 'নুসরাত (Aoede)', gender: 'নারী', tag: 'মিষ্টি ও স্বাভাবিক', icon: 'fa-venus', color: 'text-pink-400' },
-            { id: 'Puck', name: 'আরিফ (Puck)', gender: 'পুরুষ', tag: 'প্রাণবন্ত ও বন্ধুসুলভ', icon: 'fa-mars', color: 'text-sky-400' },
-            { id: 'Kore', name: 'ফারহানা (Kore)', gender: 'নারী', tag: 'স্পষ্ট ও পেশাদার', icon: 'fa-venus', color: 'text-purple-400' },
-            { id: 'Charon', name: 'তানভীর (Charon)', gender: 'পুরুষ', tag: 'গম্ভীর ও ভরাট কণ্ঠ', icon: 'fa-mars', color: 'text-emerald-400' },
-            { id: 'Sulafat', name: 'মেহজাবিন (Sulafat)', gender: 'নারী', tag: 'উষ্ণ ও আবেগঘন', icon: 'fa-venus', color: 'text-amber-400' },
-            { id: 'Fenrir', name: 'সাজিদ (Fenrir)', gender: 'পুরুষ', tag: 'উচ্ছ্বসিত ও তরুণ', icon: 'fa-mars', color: 'text-indigo-400' },
-            { id: 'Achernar', name: 'অরুণিমা (Achernar)', gender: 'নারী', tag: 'কোমল ও শান্ত', icon: 'fa-venus', color: 'text-teal-400' },
-            { id: 'Orus', name: 'রাশেদ (Orus)', gender: 'পুরুষ', tag: 'সংবাদ ও ডকুমেন্টারি', icon: 'fa-mars', color: 'text-blue-400' }
-        ];
-
-        // Sample Texts
-        const sampleTexts = {
-            bn_story: "রাত তখন গভীর... চারদিকে ঝিঁঝিঁ পোকার ডাক ছাড়া আর কোনো শব্দ নেই। জানালার পাশে দাঁড়িয়ে আকাশের তারাগুলোর দিকে তাকিয়ে রাহুল ভাবছিল, জীবনের প্রতিটি মুহূর্ত কতটা অদ্ভুত! কখনো হাসি, কখনো আবার না বলা কিছু কষ্ট।",
-            bn_news: "শুভ সন্ধ্যা। প্রধান প্রধান সংবাদ শিরোনামে আপনাদের স্বাগতম। আজ থেকে দেশের তথ্যপ্রযুক্তি খাতে যুক্ত হলো নতুন এক মাইলফলক। কৃত্রিম বুদ্ধিমত্তা বা এআই প্রযুক্তির মাধ্যমে এখন বাংলা ভাষায় নিখুঁত ও প্রাকৃতিক কণ্ঠস্বর তৈরি করা সম্ভব হচ্ছে।",
-            en_pro: "Welcome back to the studio! Today, we're exploring how modern neural voice synthesis has completely bridged the gap between artificial intelligence and genuine human emotion. Listen closely to the natural pauses, and tell me if you can spot the difference!",
-            dialogue: "রাহুল: আরে তানিয়া, কেমন আছো? অনেক দিন পর দেখা!\nতানিয়া: এইতো রাহুল, আলহামদুলিল্লাহ ভালো। তুমি কেমন আছো? তোমার নতুন প্রজেক্টের কী খবর?\nরাহুল: দারুণ চলছে! আমরা এমন একটি এআই ভয়েস তৈরি করেছি যা একদম মানুষের মতো বাংলায় কথা বলে।"
+        const samples = {
+            bn_story: "সকালের মিষ্টি রোদে জানালার পর্দা সরাতেই দেখা গেল, বাইরে হালকা কুয়াশা কেটে যাচ্ছে... চায়ের কাপে চুমুক দিতে দিতে মনে হলো, আজকের দিনটা সত্যিই খুব সুন্দর কাটবে।",
+            bn_news: "প্রিয় দর্শক, আজকের প্রধান সংবাদে স্বাগতম। দেশ ও বিদেশের সর্বশেষ তথ্য এবং প্রযুক্তি জগতের নতুন আপডেট নিয়ে আমরা থাকছি আপনাদের সাথে।",
+            en_pro: "Welcome to Kanthaswar Studio AI. Natural pacing, pauses, and expressive delivery right in your browser.",
+            dialogue: "রাহুল: হ্যালো তানিয়া, কেমন আছো?\nতানিয়া: আমি ভালো আছি রাহুল, তুমি কেমন আছো?"
         };
-
-        // --- Initialization ---
-        window.onload = () => {
-            renderVoiceGrid();
-            updateCounts();
-            
-            const scriptInput = document.getElementById('scriptInput');
-            scriptInput.addEventListener('input', updateCounts);
-
-            const audioEl = document.getElementById('audioElement');
-            audioEl.addEventListener('ended', () => {
-                setPlayingState(false);
-            });
-            audioEl.addEventListener('loadedmetadata', () => {
-                document.getElementById('audioDuration').textContent = formatTime(audioEl.duration);
-            });
-            audioEl.addEventListener('timeupdate', () => {
-                if (audioEl.duration) {
-                    document.getElementById('audioDuration').textContent = 
-                        `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
-                }
-            });
-
-            // Theme toggle
-            document.getElementById('themeToggle').addEventListener('click', () => {
-                document.documentElement.classList.toggle('dark');
-                showToast('থিম পরিবর্তন করা হয়েছে', 'info');
-            });
-        };
-
-        // Render Voice Cards
-        function renderVoiceGrid() {
-            const grid = document.getElementById('voiceGrid');
-            grid.innerHTML = voiceArtists.map(v => {
-                const isSelected = v.id === selectedVoice;
-                return `
-                    <div onclick="selectVoice('${v.id}')" class="cursor-pointer rounded-xl p-2.5 border transition flex items-center space-x-2.5 ${isSelected ? 'bg-brand-600/20 border-brand-500 shadow-md shadow-brand-500/10' : 'bg-dark-900/80 border-gray-700/80 hover:border-gray-500'}">
-                        <div class="w-8 h-8 rounded-lg bg-dark-800 flex items-center justify-center flex-shrink-0 border border-gray-700">
-                            <i class="fa-solid ${v.icon} ${v.color} text-sm"></i>
-                        </div>
-                        <div class="overflow-hidden">
-                            <p class="text-xs font-bold text-gray-100 truncate">${v.name}</p>
-                            <p class="text-[10px] text-gray-400 truncate">${v.tag}</p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function selectVoice(id) {
-            selectedVoice = id;
-            renderVoiceGrid();
-        }
-
-        function selectEmotion(btn, promptText) {
-            selectedEmotionPrompt = promptText;
-            document.querySelectorAll('.emotion-btn').forEach(b => {
-                b.classList.remove('bg-brand-600/20', 'border-brand-500', 'text-brand-300');
-                b.classList.add('bg-dark-900', 'border-gray-700', 'text-gray-300');
-            });
-            btn.classList.remove('bg-dark-900', 'border-gray-700', 'text-gray-300');
-            btn.classList.add('bg-brand-600/20', 'border-brand-500', 'text-brand-300');
-        }
-
-        function switchMode(mode) {
-            currentMode = mode;
-            const singleBtn = document.getElementById('modeSingleBtn');
-            const multiBtn = document.getElementById('modeMultiBtn');
-            const singleSec = document.getElementById('singleVoiceSection');
-            const multiSec = document.getElementById('multiVoiceSection');
-            const hint = document.getElementById('multiSpeakerHint');
-
-            if (mode === 'single') {
-                singleBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
-                multiBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition flex items-center justify-center space-x-2";
-                singleSec.classList.remove('hidden');
-                multiSec.classList.add('hidden');
-                hint.classList.add('hidden');
-            } else {
-                multiBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
-                singleBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition flex items-center justify-center space-x-2";
-                singleSec.classList.add('hidden');
-                multiSec.classList.remove('hidden');
-                hint.classList.remove('hidden');
-            }
-        }
-
-        function insertSample(key) {
-            const input = document.getElementById('scriptInput');
-            input.value = sampleTexts[key];
-            updateCounts();
-            if (key === 'dialogue') {
-                switchMode('multi');
-            } else if (currentMode === 'multi') {
-                switchMode('single');
-            }
-            showToast('নমুনা স্ক্রিপ্ট লোড করা হয়েছে', 'success');
-        }
-
-        function addPause(token) {
-            const input = document.getElementById('scriptInput');
-            const start = input.selectionStart;
-            const end = input.selectionEnd;
-            const text = input.value;
-            input.value = text.substring(0, start) + token + text.substring(end);
-            input.focus();
-            input.selectionStart = input.selectionEnd = start + token.length;
-            updateCounts();
-        }
-
-        function clearText() {
-            document.getElementById('scriptInput').value = '';
-            updateCounts();
-        }
 
         function updateCounts() {
             const text = document.getElementById('scriptInput').value;
@@ -529,358 +268,50 @@
             document.getElementById('wordCount').textContent = words;
         }
 
-        // --- AI Script Polish (Improves punctuation & natural flow using Gemini Flash) ---
-        async function polishTextWithAI() {
-            const inputEl = document.getElementById('scriptInput');
-            const rawText = inputEl.value.trim();
-            if (!rawText) {
-                showToast('অনুগ্রহ করে প্রথমে কিছু লিখুন!', 'error');
-                return;
-            }
-
-            const btn = document.getElementById('aiPolishBtn');
-            const originalHTML = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>নিখুঁত হচ্ছে...</span>`;
-
-            const systemPrompt = "You are an expert voice-over script director for Bengali and multilingual audio. Your job is to refine the user's text so that when read aloud by a Text-to-Speech engine, it sounds 100% like a real human speaking—fixing spelling mistakes, adding natural commas, ellipses (...) for breathing pauses, and exclamation/question marks for proper intonation. Keep the exact same meaning and language. Return ONLY the refined text without any explanation or quotes.";
-
-            try {
-                const response = await fetchWithBackoff(
-                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: rawText }] }],
-                            systemInstruction: { parts: [{ text: systemPrompt }] }
-                        })
-                    }
-                );
-
-                const result = await response.json();
-                const polished = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-                if (polished) {
-                    inputEl.value = polished;
-                    updateCounts();
-                    showToast('বিরামচিহ্ন ও উচ্চারণের জন্য লেখা নিখুঁত করা হয়েছে!', 'success');
-                } else {
-                    throw new Error('Empty response');
-                }
-            } catch (err) {
-                showToast('স্ক্রিপ্ট অপ্টিমাইজ করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHTML;
-            }
-        }
-
-        // --- Core Voice Generation Engine (Gemini 2.5 Flash Preview TTS) ---
-        async function generateHumanVoice() {
-            const rawText = document.getElementById('scriptInput').value.trim();
-            if (!rawText) {
-                showToast('ভয়েস তৈরি করতে অনুগ্রহ করে কিছু লিখুন!', 'error');
-                return;
-            }
-
-            const genBtn = document.getElementById('generateBtn');
-            const genBtnText = document.getElementById('generateBtnText');
-            const statusText = document.getElementById('audioStatusText');
-
-            genBtn.disabled = true;
-            genBtnText.textContent = 'মানুষের কণ্ঠ তৈরি হচ্ছে...';
-            statusText.textContent = 'নিউরাল ইঞ্জিন অডিও রেন্ডার করছে...';
-
-            const languageStyle = document.getElementById('languageSelect').value;
-            const paceStyle = document.getElementById('paceSelect').value;
-            const realismStyle = document.getElementById('realismSelect').value;
-
-            let payload = {};
-
-            if (currentMode === 'single') {
-                // Construct rich natural performance prompt so it doesn't sound robotic
-                const directorPrompt = `Speak the following text in ${languageStyle}. Deliver it ${selectedEmotionPrompt}, ${paceStyle}, ${realismStyle}. Make sure the pronunciation, intonation, and pauses sound completely like a real native human speaker, not an AI:\n\n${rawText}`;
-
-                payload = {
-                    contents: [{
-                        parts: [{ text: directorPrompt }]
-                    }],
-                    generationConfig: {
-                        responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName: selectedVoice }
-                            }
-                        }
-                    },
-                    model: "gemini-2.5-flash-preview-tts"
-                };
+        function switchMode(mode) {
+            currentMode = mode;
+            const sBtn = document.getElementById('modeSingleBtn');
+            const mBtn = document.getElementById('modeMultiBtn');
+            if (mode === 'single') {
+                sBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
+                mBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition flex items-center justify-center space-x-2";
             } else {
-                // Multi-speaker conversation mode
-                const sp1Name = document.getElementById('speaker1Name').value.trim() || 'রাহুল';
-                const sp1Voice = document.getElementById('speaker1Voice').value;
-                const sp2Name = document.getElementById('speaker2Name').value.trim() || 'তানিয়া';
-                const sp2Voice = document.getElementById('speaker2Voice').value;
-
-                const conversationPrompt = `Perform this natural human conversation in ${languageStyle}. Deliver it ${selectedEmotionPrompt}, ${paceStyle}, ${realismStyle}. Make the dialogue between ${sp1Name} and ${sp2Name} sound completely natural and human:\n\n${rawText}`;
-
-                payload = {
-                    contents: [{
-                        parts: [{ text: conversationPrompt }]
-                    }],
-                    generationConfig: {
-                        responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            multiSpeakerVoiceConfig: {
-                                speakerVoiceConfigs: [
-                                    { speaker: sp1Name, voiceConfig: { prebuiltVoiceConfig: { voiceName: sp1Voice } } },
-                                    { speaker: sp2Name, voiceConfig: { prebuiltVoiceConfig: { voiceName: sp2Voice } } }
-                                ]
-                            }
-                        }
-                    },
-                    model: "gemini-2.5-flash-preview-tts"
-                };
-            }
-
-            try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-                const response = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const part = result?.candidates?.[0]?.content?.parts?.[0];
-                const audioData = part?.inlineData?.data;
-                const mimeType = part?.inlineData?.mimeType;
-
-                if (audioData && mimeType && mimeType.startsWith("audio/")) {
-                    // Extract sample rate from mimeType (usually audio/L16;rate=24000)
-                    const rateMatch = mimeType.match(/rate=(\d+)/);
-                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-
-                    const pcmBuffer = base64ToArrayBuffer(audioData);
-                    const pcm16 = new Int16Array(pcmBuffer);
-                    const wavBlob = pcmToWav(pcm16, sampleRate);
-                    const audioUrl = URL.createObjectURL(wavBlob);
-
-                    setupAudioPlayer(audioUrl, rawText);
-                    addToHistory(audioUrl, rawText);
-                    showToast('নিখুঁত মানবিক ভয়েস তৈরি সম্পন্ন হয়েছে!', 'success');
-                } else {
-                    console.error("Unexpected API response:", result);
-                    throw new Error("অডিও ডেটা পাওয়া যায়নি।");
-                }
-            } catch (error) {
-                console.error(error);
-                statusText.textContent = 'ভয়েস তৈরিতে ত্রুটি হয়েছে';
-                showToast('দুঃখিত, ভয়েস জেনারেট করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।', 'error');
-            } finally {
-                genBtn.disabled = false;
-                genBtnText.textContent = 'মানুষের মতো ভয়েস তৈরি করুন';
+                mBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
+                sBtn.className = "flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-gray-400 hover:text-white transition flex items-center justify-center space-x-2";
             }
         }
 
-        // --- Audio Playback & WAV Conversion Utilities ---
-        function setupAudioPlayer(url, textSnippet) {
-            currentAudioUrl = url;
-            const audioEl = document.getElementById('audioElement');
-            const playBtn = document.getElementById('playPauseBtn');
-            const downloadBtn = document.getElementById('downloadBtn');
-            const statusText = document.getElementById('audioStatusText');
-
-            audioEl.src = url;
-            playBtn.disabled = false;
-            downloadBtn.href = url;
-            downloadBtn.classList.remove('hidden');
-            
-            const shortTitle = textSnippet.length > 35 ? textSnippet.substring(0, 35) + '...' : textSnippet;
-            statusText.textContent = shortTitle;
-
-            // Auto play
-            audioEl.play().then(() => {
-                setPlayingState(true);
-            }).catch(() => {
-                setPlayingState(false);
-            });
+        function insertSample(key) {
+            if (key === 'dialogue') switchMode('multi');
+            else switchMode('single');
+            document.getElementById('scriptInput').value = samples[key] || '';
+            updateCounts();
         }
 
-        function togglePlay() {
-            const audioEl = document.getElementById('audioElement');
-            if (!audioEl.src) return;
-
-            if (isPlaying) {
-                audioEl.pause();
-                setPlayingState(false);
-            } else {
-                audioEl.play();
-                setPlayingState(true);
-            }
+        function addPause(token) {
+            const el = document.getElementById('scriptInput');
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            el.value = el.value.slice(0, start) + token + el.value.slice(end);
+            el.focus();
+            updateCounts();
         }
 
-        function setPlayingState(playing) {
-            isPlaying = playing;
-            const playIcon = document.getElementById('playIcon');
-            const waveContainer = document.getElementById('waveContainer');
-
-            if (playing) {
-                playIcon.className = 'fa-solid fa-pause';
-                waveContainer.classList.remove('paused');
-            } else {
-                playIcon.className = 'fa-solid fa-play ml-1';
-                waveContainer.classList.add('paused');
-            }
+        function polishText() {
+            const el = document.getElementById('scriptInput');
+            let txt = el.value.replace(/\s+/g, ' ').trim();
+            if (txt && !/[।.!?]$/.test(txt)) txt += '।';
+            el.value = txt;
+            updateCounts();
         }
 
-        function addToHistory(url, text) {
-            const voiceObj = voiceArtists.find(v => v.id === selectedVoice);
-            const label = currentMode === 'multi' ? 'কথোপকথন (Multi)' : (voiceObj ? voiceObj.name.split(' ')[0] : selectedVoice);
-            
-            historyItems.unshift({
-                url,
-                text: text.substring(0, 45) + (text.length > 45 ? '...' : ''),
-                label,
-                time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
-            });
-
-            if (historyItems.length > 6) historyItems.pop();
-            renderHistory();
+        function clearText() {
+            stopVoice();
+            document.getElementById('scriptInput').value = '';
+            updateCounts();
         }
 
-        function renderHistory() {
-            const list = document.getElementById('historyList');
-            document.getElementById('historyCount').textContent = `${historyItems.length} টি`;
-
-            list.innerHTML = historyItems.map((item, idx) => `
-                <div class="bg-dark-900/90 border border-gray-700/70 rounded-xl p-2.5 flex items-center justify-between gap-2">
-                    <div class="overflow-hidden">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-brand-500/20 text-brand-300">${item.label}</span>
-                            <span class="text-[10px] text-gray-500">${item.time}</span>
-                        </div>
-                        <p class="text-xs text-gray-300 truncate mt-1">${item.text}</p>
-                    </div>
-                    <div class="flex items-center space-x-1.5 flex-shrink-0">
-                        <button onclick="playHistoryItem(${idx})" class="w-8 h-8 rounded-lg bg-dark-700 hover:bg-brand-600 text-white flex items-center justify-center text-xs transition" title="শুনুন">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                        <a href="${item.url}" download="Voice_${idx+1}.wav" class="w-8 h-8 rounded-lg bg-dark-700 hover:bg-gray-600 text-gray-300 flex items-center justify-center text-xs transition" title="ডাউনলোড">
-                            <i class="fa-solid fa-download"></i>
-                        </a>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function playHistoryItem(index) {
-            const item = historyItems[index];
-            if (item) {
-                setupAudioPlayer(item.url, item.text);
-            }
-        }
-
-        // Convert Base64 to ArrayBuffer
-        function base64ToArrayBuffer(base64) {
-            const binaryString = atob(base64);
-            const len = binaryString.length;
-            const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
-            return bytes.buffer;
-        }
-
-        // Wrap raw PCM16 data into a standard WAV container
-        function pcmToWav(pcm16Data, sampleRate) {
-            const numChannels = 1;
-            const bitsPerSample = 16;
-            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
-            const blockAlign = numChannels * (bitsPerSample / 8);
-            const dataSize = pcm16Data.byteLength;
-            const buffer = new ArrayBuffer(44 + dataSize);
-            const view = new DataView(buffer);
-
-            // RIFF chunk descriptor
-            writeString(view, 0, 'RIFF');
-            view.setUint32(4, 36 + dataSize, true);
-            writeString(view, 8, 'WAVE');
-
-            // fmt sub-chunk
-            writeString(view, 12, 'fmt ');
-            view.setUint32(16, 16, true); // Subchunk1Size (16 for PCM)
-            view.setUint16(20, 1, true); // AudioFormat (1 for PCM)
-            view.setUint16(22, numChannels, true);
-            view.setUint32(24, sampleRate, true);
-            view.setUint32(28, byteRate, true);
-            view.setUint16(32, blockAlign, true);
-            view.setUint16(34, bitsPerSample, true);
-
-            // data sub-chunk
-            writeString(view, 36, 'data');
-            view.setUint32(40, dataSize, true);
-
-            // Write PCM samples
-            const offset = 44;
-            for (let i = 0; i < pcm16Data.length; i++) {
-                view.setInt16(offset + i * 2, pcm16Data[i], true);
-            }
-
-            return new Blob([buffer], { type: 'audio/wav' });
-        }
-
-        function writeString(view, offset, string) {
-            for (let i = 0; i < string.length; i++) {
-                view.setUint8(offset + i, string.charCodeAt(i));
-            }
-        }
-
-        function formatTime(seconds) {
-            if (isNaN(seconds)) return "00:00";
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        // Exponential backoff fetch helper
-        async function fetchWithBackoff(url, options, retries = 4, delay = 1000) {
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (response.ok) return response;
-                    if (response.status !== 429 && response.status < 500) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                } catch (err) {
-                    if (i === retries - 1) throw err;
-                }
-                await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
-            }
-        }
-
-        // Custom Toast Notification (No alert() used)
-        let toastTimeout;
-        function showToast(message, type = 'info') {
-            const box = document.getElementById('toastBox');
-            const msgEl = document.getElementById('toastMessage');
-            const iconEl = document.getElementById('toastIcon');
-
-            msgEl.textContent = message;
-            if (type === 'success') {
-                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
-            } else if (type === 'error') {
-                iconEl.className = 'fa-solid fa-circle-exclamation text-red-400 text-lg';
-            } else {
-                iconEl.className = 'fa-solid fa-circle-info text-brand-400 text-lg';
-            }
-
-            box.classList.remove('translate-y-20', 'opacity-0');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                box.classList.add('translate-y-20', 'opacity-0');
-            }, 3500);
-        }
-    </script>
-</body>
-</html>
+        function selectVoiceCard(btn, voiceName, pitch) {
+            selectedVoice = voiceName;
+            voiceBasePitch = pitch;
+            document.querySelectorAll('.voice-card')
